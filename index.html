@@ -481,6 +481,7 @@
           <div id="eventArea">
             <div class="no-event"><strong>No live event right now.</strong> The event leaderboard only appears while an event is running. Training is always open — jump in any time.</div>
           </div>
+          <button class="btn secondary" id="btnCity" type="button">🎮 Messy Virgo City — Explore the City</button>
         </div>
 
         <ul class="rules">
@@ -1710,6 +1711,10 @@
       }
 
       el("btnTraining").addEventListener("click", function () { startGame("training"); });
+      el("btnCity").addEventListener("click", function () {
+        var cityUrl = "https://oxizbinance-aox.github.io/messy-virgo-city/";
+        if (tg && tg.openLink) { tg.openLink(cityUrl); } else { window.open(cityUrl, "_blank"); }
+      });
       el("btnAgain").addEventListener("click", function () { startGame(state && state.mode === "event" ? "event" : "training"); });
       el("btnLobby").addEventListener("click", backToLobby);
       var vBtns = document.querySelectorAll("#verdicts .verdict-btn");
